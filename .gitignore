@@ -1,7 +1,13 @@
 orcamentos/
 reports/
+prospeccao/
 
 # Arquivos locais: o deploy publica o repositório inteiro no GitHub Pages
 .DS_Store
 .claude/settings.local.json
 .vscode/
+
+# Prévias da capa do LinkedIn com a foto do perfil (não publicar)
+linkedin/variantes-perfil-print.jpg
+linkedin/variantes/previa-*.png
+linkedin/variantes/todas.png
