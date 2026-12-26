@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Benck. — imagem de compartilhamento (og:image)</title>
+<!--
+  Imagem que aparece quando alguém compartilha benck.tech (1200 x 630).
+    og.html          -> português (assets/images/og.png)
+    og.html?lang=en  -> inglês    (assets/images/og-en.png)
+  Exportar com: sh docs/og/render.sh
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Sans:wght@600&display=block" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #000; }
+  body { -webkit-font-smoothing: antialiased; }
+  .og { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #000; color: #f2f3ef; }
+  .grid { position: absolute; inset: 0; background-image:
+      linear-gradient(rgba(109,224,103,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(109,224,103,.08) 1px, transparent 1px);
+    background-size: 50px 50px; background-position: -1px -1px; }
+  .fade { position: absolute; inset: 0; background: radial-gradient(120% 90% at 0% 100%, #000 30%, rgba(0,0,0,0) 75%); }
+  .word { position: absolute; left: 80px; top: 72px; font: 800 64px/0.86 "Syne", sans-serif; letter-spacing: -0.065em; color: #6de067; }
+  .head { position: absolute; left: 76px; bottom: 150px; font: 800 120px/0.92 "Syne", "Arial Black", sans-serif; letter-spacing: -0.05em; white-space: nowrap; }
+  .head span { color: #6de067; }
+  .meta { position: absolute; left: 80px; bottom: 76px; display: flex; align-items: center; gap: 0.7em; font: 600 26px/1 "Instrument Sans", system-ui, sans-serif; color: #a3a89f; }
+  .meta i { width: 0.42em; height: 0.42em; background: #6de067; display: block; }
+</style>
+</head>
+<body>
+<div class="og">
+  <div class="grid"></div><div class="fade"></div>
+  <div class="word">Benck.</div>
+  <div class="head" id="head"></div>
+  <p class="meta"><i></i><span id="meta"></span></p>
+</div>
+<script>
+  var en = new URLSearchParams(location.search).get('lang') === 'en';
+  document.getElementById('head').innerHTML = en ? 'Software,<br><span>made your way.</span>' : 'Software feito<br><span>do seu jeito.</span>';
+  document.getElementById('meta').textContent = en ? 'benck.tech · Custom software for your business' : 'benck.tech · Software sob medida para sua empresa';
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+    var el = document.getElementById('head'), size = 120;
+    while (el.getBoundingClientRect().right > 1200 - 70 && size > 40) { size -= 2; el.style.fontSize = size + 'px'; }
+  });
+</script>
+</body>
+</html>

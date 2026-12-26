@@ -8,6 +8,24 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
+  /* Textos da interface nos dois idiomas (a página em inglês fica em /en/) */
+  var T = {
+    pt: {
+      menuOpen: 'Abrir menu', menuClose: 'Fechar menu',
+      formInvalid: 'Preencha nome, e-mail e o que vocês precisam resolver para enviar.',
+      sending: 'Enviando...',
+      sent: 'Mensagem enviada. A gente responde em breve.',
+      failed: 'Não foi possível enviar agora. Tente de novo ou escreva para hello@benck.tech.'
+    },
+    en: {
+      menuOpen: 'Open menu', menuClose: 'Close menu',
+      formInvalid: 'Please fill in your name, email and what you need help with.',
+      sending: 'Sending...',
+      sent: "Message sent. We'll get back to you soon.",
+      failed: "Couldn't send it right now. Please try again or email hello@benck.tech."
+    }
+  }[document.documentElement.lang.indexOf('en') === 0 ? 'en' : 'pt'];
+
   /* Nav */
   var nav = document.getElementById('nav');
   /* Hero wordmark parallax, frame tilt, process line */
@@ -51,7 +69,7 @@
   var mobileMenu = document.getElementById('mobileMenu');
   function setMenu(open) {
     menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    menuBtn.setAttribute('aria-label', open ? T.menuClose : T.menuOpen);
     mobileMenu.hidden = !open;
     document.body.style.overflow = open ? 'hidden' : '';
   }
@@ -75,11 +93,11 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!form.checkValidity()) {
-      showNote('Preencha nome, e-mail e o que vocês precisam resolver para enviar.', true);
+      showNote(T.formInvalid, true);
       return;
     }
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Enviando...';
+    submitBtn.textContent = T.sending;
     showNote('');
 
     fetch(CONTACT_ENDPOINT, {
@@ -90,10 +108,10 @@
       .then(function (res) {
         if (!res.ok) throw new Error('request_failed');
         form.reset();
-        showNote('Mensagem enviada. A gente responde em breve.');
+        showNote(T.sent);
       })
       .catch(function () {
-        showNote('Não foi possível enviar agora. Tente de novo ou escreva para hello@benck.tech.', true);
+        showNote(T.failed, true);
       })
       .then(function () {
         submitBtn.disabled = false;

@@ -1,7 +1,7 @@
 /* ============================================
    BENCK. - Site
    Um mundo escuro. Um único momento forte (blocos 3D + "Benck." gigante),
-   depois tudo calmo e emoldurado: serviços, projetos, Eunomia, processo, contato verde.
+   depois tudo calmo e emoldurado: serviços, projetos, processo, contato verde.
    ============================================ */
 :root {
   --bg: #000000;
@@ -150,6 +150,8 @@ p { margin: 0; }
   .t-erp { grid-column: span 5; }
   .t-auto { grid-column: span 5; }
   .t-web { grid-column: span 7; }
+  .t-ai { grid-column: span 7; }
+  .t-app { grid-column: span 5; }
 }
 .tile-art { margin-top: auto; }
 
@@ -182,6 +184,31 @@ p { margin: 0; }
 .mini-browser .mb-form { display: flex; flex-direction: column; gap: 8px; }
 .mini-browser .mb-form i { height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
 .mini-browser .toast { display: flex; align-items: center; gap: 10px; margin: 0 24px 24px; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid rgba(109,224,103,0.35); font-size: 13px; }
+
+/* IA: documento -> campos extraídos */
+.mini-ai { display: grid; grid-template-columns: minmax(0, 0.8fr) auto minmax(0, 1.2fr); align-items: center; gap: 16px; }
+.mini-ai .doc { display: flex; flex-direction: column; gap: 9px; padding: 18px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+.mini-ai .doc span { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.mini-ai .doc i { height: 7px; border-radius: 4px; background: var(--line-strong); }
+.mini-ai .doc i.short { width: 60%; }
+.mini-ai .arrow { color: var(--green); }
+.mini-ai .fields { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.mini-ai .fields div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); min-width: 0; }
+.mini-ai .fields span { color: var(--muted); white-space: nowrap; }
+.mini-ai .fields b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-ai .fields .ok { justify-content: flex-start; align-items: center; background: transparent; border-color: rgba(109,224,103,0.35); font-size: 13px; }
+@media (max-width: 560px) { .mini-ai { grid-template-columns: minmax(0, 1fr); } .mini-ai .arrow { transform: rotate(90deg); justify-self: center; } }
+
+/* Aplicativo: lista do dia, offline */
+.mini-phone { display: flex; justify-content: center; }
+.mini-phone .ph { width: min(100%, 300px); padding: 16px 14px; border-radius: 28px; border: 1px solid var(--line-strong); background: var(--surface-2); display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.mini-phone .ph-top { display: flex; flex-direction: column; gap: 8px; padding: 2px 4px 6px; }
+.mini-phone .ph-top b { font: 700 18px/1 var(--font-display); letter-spacing: -0.03em; }
+.mini-phone .pill { align-self: flex-start; padding: 5px 10px; border-radius: 999px; font-size: 12px; color: var(--green); border: 1px solid rgba(109,224,103,0.35); }
+.mini-phone .ph-row { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.mini-phone .ph-row em { font-style: normal; margin-left: auto; color: var(--muted); font-size: 12px; }
+.mini-phone .ph-row .dot { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line-strong); }
+.mini-phone .ph-row.next { border-color: rgba(109,224,103,0.35); }
 
 .support-row { grid-column: span 12; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding: clamp(24px, 3vw, 36px) clamp(24px, 3vw, 40px); border-radius: 28px; border: 1px solid var(--line); }
 .support-row h3 { font-size: clamp(1.5rem, 2.2vw, 2.1rem); font-weight: 700; }
@@ -226,21 +253,6 @@ p { margin: 0; }
 .project-logo { display: grid; place-items: center; min-height: clamp(160px, 18vw, 240px); padding: clamp(24px, 4vw, 56px); border-radius: 20px; background: var(--surface-2); border: 1px solid var(--line); }
 .project-logo img { width: 100%; max-width: 360px; height: auto; }
 
-/* ---------- Eunomia ---------- */
-.eunomia { position: relative; overflow: hidden; }
-.section.eunomia { padding-top: clamp(72px, 8vw, 112px); }
-.eunomia::before { content: ""; position: absolute; left: 50%; top: 0; width: 1400px; height: 900px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(242, 243, 239, 0.09), transparent); pointer-events: none; }
-.eu-head { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; }
-.eu-head h2 { font-size: clamp(2.1rem, 5.4vw, 5.5rem); font-weight: 800; max-width: 11ch; }
-.eu-head p { margin-top: 28px; max-width: 36rem; color: var(--muted); font-size: 19px; }
-.eu-head .hero-actions { justify-content: center; }
-.eu-head .eu-kicker { margin: 0 0 24px; max-width: 34rem; font-size: 18px; }
-.eu-shot { background: #fbf8f4; }
-.eu-shot img { width: 100%; height: auto; }
-.eu-points { margin-top: clamp(48px, 6vw, 72px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px 40px; }
-.eu-points div { padding-top: 20px; border-top: 1px solid var(--line-strong); }
-.eu-points h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; }
-.eu-points p { margin-top: 10px; color: var(--muted); }
 
 /* ---------- Process ---------- */
 .steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 48px 32px; }
@@ -280,7 +292,7 @@ p { margin: 0; }
 .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px 80px; padding-bottom: 56px; border-bottom: 1px solid var(--line); }
 .footer-brand .logo { font-size: 36px; }
 .footer-brand p { margin-top: 12px; color: var(--muted); }
-.footer-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 40px; flex: 1 1 560px; max-width: 760px; }
+.footer-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px; flex: 1 1 480px; max-width: 640px; }
 @media (max-width: 700px) { .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .footer-cols h4 { margin: 0 0 14px; font-size: 14px; font-weight: 600; }
 .footer-cols ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; color: var(--muted); font-size: 15px; }

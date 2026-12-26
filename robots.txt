@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /docs/
+Disallow: /linkedin/
+Disallow: /instagram/
+Disallow: /logo-simbolo/
+
+Sitemap: https://benck.tech/sitemap.xml
