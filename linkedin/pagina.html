@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Benck. — capa da página da empresa no LinkedIn</title>
+<!--
+  Capa da página da empresa (1128 x 191), no mesmo estilo da capa #2 do perfil.
+  O logo da página cobre o canto inferior esquerdo (x < ~230 a partir de y ~ 95).
+  Exportar com: sh linkedin/render-pagina.sh
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Sans:wght@600&display=block" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #000; }
+  body { -webkit-font-smoothing: antialiased; }
+  .cover { position: relative; width: 1128px; height: 191px; overflow: hidden; background: #000; color: #f2f3ef; }
+  .grid { position: absolute; inset: 0; background-image:
+      linear-gradient(rgba(109,224,103,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(109,224,103,.08) 1px, transparent 1px);
+    background-size: 32px 32px; background-position: -1px -1px; }
+  .fade-left { position: absolute; inset: 0; background: linear-gradient(90deg, #000 0%, #000 22%, rgba(0,0,0,0) 60%); }
+  .head { position: absolute; left: 272px; top: 34px; font: 800 58px/0.92 "Syne", "Arial Black", sans-serif; letter-spacing: -0.05em; white-space: nowrap; }
+  .head span { color: #6de067; }
+  .meta { position: absolute; right: 40px; bottom: 30px; display: flex; align-items: center; gap: 0.7em; font: 600 15px/1 "Instrument Sans", system-ui, sans-serif; color: #a3a89f; letter-spacing: 0.01em; }
+  .meta i { width: 0.42em; height: 0.42em; background: #6de067; display: block; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="grid"></div><div class="fade-left"></div>
+  <div class="head" id="head">Software feito<br><span>do seu jeito.</span></div>
+  <p class="meta"><i></i>benck.tech</p>
+</div>
+<script>
+  // garante que a manchete não passe da borda direita
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+    var el = document.getElementById('head'), size = 58;
+    while (el.getBoundingClientRect().right > 1128 - 40 && size > 20) { size -= 1; el.style.fontSize = size + 'px'; }
+    document.body.dataset.ready = '1';
+  });
+</script>
+</body>
+</html>

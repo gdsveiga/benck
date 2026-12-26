@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Benck. — LinkedIn cover (variantes)</title>
+<!--
+  10 opções de capa para o perfil pessoal (1584 x 396).
+    variantes.html?n=1 ... ?n=10
+  Exportar com: sh linkedin/render-variantes.sh
+  Zona segura: a foto do perfil cobre x < ~430 a partir de y ~ 200, então o conteúdo começa em x = 500.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Sans:wght@500;600&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #000; --ink: #f2f3ef; --muted: #a3a89f; --green: #6de067; --green-ink: #0a1f09; --surface: #0b0d0b;
+    --display: "Syne", "Arial Black", sans-serif;
+    --body: "Instrument Sans", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body { -webkit-font-smoothing: antialiased; }
+  .cover { position: relative; width: 1584px; height: 396px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--body); }
+  .cover > section { display: none; position: absolute; inset: 0; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .abs { position: absolute; }
+  .word { font: 800 var(--s, 100px)/0.86 var(--display); letter-spacing: -0.065em; white-space: nowrap; }
+  .disp { font-family: var(--display); font-weight: 800; letter-spacing: -0.05em; line-height: 0.92; white-space: nowrap; }
+  .g { color: var(--green); }
+  .m { color: var(--muted); }
+  .meta { display: flex; align-items: center; gap: 0.7em; font: 600 19px/1 var(--body); color: var(--muted); letter-spacing: 0.01em; }
+  .meta i { width: 0.42em; height: 0.42em; background: var(--green); display: block; }
+  .grid { position: absolute; inset: 0; background-image:
+      linear-gradient(rgba(109,224,103,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(109,224,103,.08) 1px, transparent 1px);
+    background-size: 44px 44px; background-position: -1px -1px; }
+  .fade-left { position: absolute; inset: 0; background: linear-gradient(90deg, #000 0%, #000 22%, rgba(0,0,0,0) 60%); }
+  .outline { color: transparent; -webkit-text-stroke: 1.6px var(--green); }
+
+  /* 1 — wordmark + slogan alinhado ao título */
+  #v1 .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.8) 45%, rgba(0,0,0,0) 72%); }
+  #v1 .copy { left: 500px; top: 78px; }
+
+  /* 3 — fundo verde */
+  #v3 { background: var(--green); color: var(--green-ink); }
+  #v3 .grid { background-image:
+      linear-gradient(rgba(10,31,9,.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,31,9,.12) 1px, transparent 1px); }
+
+  /* 4 — código */
+  #v4 pre { font: 500 27px/1.6 var(--mono); color: var(--ink); }
+  #v4 .c { color: #5d6359; } #v4 .k { color: var(--green); } #v4 .s { color: #d7f5d4; } #v4 .p { color: var(--muted); }
+  #v4 .cursor { display: inline-block; width: 0.55em; height: 1.05em; background: var(--green); vertical-align: -0.18em; }
+
+  /* 5 — riscado */
+  #v5 .strike { position: relative; display: inline-block; }
+  #v5 .strike::after { content: ""; position: absolute; left: -6px; right: -6px; top: 52%; height: 7px; background: var(--green); transform: rotate(-2deg); }
+
+  /* 7 — lista */
+  #v7 .list .disp { font-size: 60px; line-height: 0.98; }
+
+  /* 10 — fluxo */
+  #v10 .box { position: absolute; height: 92px; display: flex; align-items: center; justify-content: center; font: 600 24px/1 var(--body); border: 2px solid var(--green); color: var(--ink); background: #000; }
+  #v10 .box.hot { background: var(--green); color: #000; font: 800 40px/1 var(--display); letter-spacing: -0.06em; }
+  #v10 .arrow { position: absolute; height: 2px; background: var(--green); }
+  #v10 .arrow::after { content: ""; position: absolute; right: -2px; top: -7px; border-left: 14px solid var(--green); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+</style>
+</head>
+<body>
+<div class="cover" id="cover">
+
+  <!-- 1 — a capa atual com o slogan do título -->
+  <section id="v1" data-3d="hero">
+    <div class="shade"></div>
+    <div class="abs copy">
+      <div class="word g" style="--s:136px">Benck.</div>
+      <p style="margin-top:26px; font:500 29px/1.2 var(--body); letter-spacing:-0.01em">Software, made your way.</p>
+      <p class="meta" style="margin-top:22px"><i></i>benck.tech</p>
+    </div>
+  </section>
+
+  <!-- 2 — manchete gigante -->
+  <section id="v2">
+    <div class="grid"></div><div class="fade-left"></div>
+    <div class="abs disp" data-fit="1030" style="left:498px; top:70px; font-size:108px">Software,<br><span class="g">made your way.</span></div>
+    <p class="abs meta" style="right:60px; bottom:52px"><i></i>benck.tech</p>
+  </section>
+
+  <!-- 3 — fundo verde, tipografia preta -->
+  <section id="v3">
+    <div class="grid"></div>
+    <div class="abs word" style="--s:52px; left:500px; top:52px; color:#000">Benck.</div>
+    <div class="abs disp" data-fit="1040" style="left:496px; top:150px; font-size:150px; color:#000">Made your way.</div>
+    <p class="abs" style="right:58px; top:62px; font:600 22px/1 var(--body); color:#000">Custom software &nbsp;·&nbsp; benck.tech</p>
+  </section>
+
+  <!-- 4 — código -->
+  <section id="v4">
+    <div class="grid"></div><div class="fade-left"></div>
+    <pre class="abs" style="left:500px; top:56px"><span class="c">// Software, made your way.</span>
+<span class="k">const</span> software = benck.<span class="k">build</span>({
+  <span class="p">for:</span> <span class="s">"your business"</span>,
+  <span class="p">way:</span> <span class="s">"yours"</span>,
+});<span class="cursor"></span></pre>
+    <div class="abs word g" style="--s:72px; right:60px; top:64px">Benck.</div>
+    <p class="abs meta" style="right:62px; top:148px"><i></i>benck.tech</p>
+  </section>
+
+  <!-- 5 — riscado: pronto vs. sob medida -->
+  <section id="v5">
+    <div class="grid"></div><div class="fade-left"></div>
+    <div class="abs disp m" style="left:500px; top:66px; font-size:58px"><span class="strike">Off-the-shelf.</span></div>
+    <div class="abs disp" data-fit="1040" style="left:496px; top:160px; font-size:128px">Made <span class="g">your way.</span></div>
+    <div class="abs word g" style="--s:44px; right:58px; top:52px">Benck.</div>
+    <p class="abs meta" style="right:60px; top:112px"><i></i>benck.tech</p>
+  </section>
+
+  <!-- 6 — blocos 3D grandes -->
+  <section id="v6" data-3d="big">
+    <div class="abs" style="left:500px; top:92px">
+      <div class="disp" style="font-size:58px">Your business.<br><span class="g">Your software.</span></div>
+      <p class="meta" style="margin-top:34px; font-size:21px; color:var(--ink)"><i></i><span><b class="g" style="font:800 23px var(--display); letter-spacing:-0.05em">Benck.</b>&nbsp; software, made your way</span></p>
+    </div>
+  </section>
+
+  <!-- 7 — lista do que a Benck constrói -->
+  <section id="v7">
+    <div class="grid"></div><div class="fade-left"></div>
+    <div class="abs list" style="left:500px; top:40px">
+      <p class="m" style="font:600 22px/1 var(--body); margin-bottom:16px">We build</p>
+      <div class="disp outline">internal tools</div>
+      <div class="disp g">dashboards</div>
+      <div class="disp outline">web apps</div>
+      <div class="disp outline">automations</div>
+    </div>
+    <div class="abs word g" style="--s:64px; right:58px; top:52px">Benck.</div>
+    <p class="abs" style="right:60px; bottom:56px; font:500 24px/1.2 var(--body)">Software, made your way.</p>
+    <p class="abs meta" style="right:60px; top:122px"><i></i>benck.tech</p>
+  </section>
+
+  <!-- 8 — wordmark gigante sangrando -->
+  <section id="v8">
+    <div class="grid"></div><div class="fade-left"></div>
+    <p class="abs" style="left:506px; top:58px; font:500 32px/1.2 var(--body)">Software, made your way.</p>
+    <p class="abs meta" style="right:62px; top:66px"><i></i>benck.tech</p>
+    <div class="abs word g" data-fit="1050" style="--s:236px; left:494px; top:168px">Benck.</div>
+  </section>
+
+  <!-- 9 — chamada direta -->
+  <section id="v9" data-3d="side">
+    <div class="abs" style="left:500px; top:62px">
+      <p class="m" style="font:500 30px/1.2 var(--body)">No software fits how you work?</p>
+      <div class="disp" style="font-size:60px; margin-top:16px">We'll build one<br><span class="g">that does.</span></div>
+      <p style="margin-top:26px; display:inline-flex; align-items:center; gap:12px; background:var(--green); color:#000; font:600 22px/1 var(--body); padding:12px 20px">
+        <b style="font:800 24px/1 var(--display); letter-spacing:-0.05em">Benck.</b> benck.tech →</p>
+    </div>
+  </section>
+
+  <!-- 10 — fluxo: seu processo -> Benck. -> seu software -->
+  <section id="v10">
+    <div class="grid"></div><div class="fade-left"></div>
+    <div class="abs disp" data-fit="1020" style="left:500px; top:62px; font-size:66px">Software, <span class="g">made your way.</span></div>
+    <div class="box" style="left:500px; top:214px; width:280px">your process</div>
+    <div class="arrow" style="left:796px; top:260px; width:70px"></div>
+    <div class="box hot" style="left:882px; top:214px; width:236px">Benck.</div>
+    <div class="arrow" style="left:1134px; top:260px; width:70px"></div>
+    <div class="box" style="left:1220px; top:214px; width:300px">your software</div>
+  </section>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  var n = parseInt(new URLSearchParams(location.search).get('n'), 10) || 1;
+  var sec = document.getElementById('v' + n);
+  sec.style.display = 'block';
+  var mode = sec.dataset['3d'];
+  // encolhe o texto até caber na largura indicada em data-fit
+  function fit() {
+    sec.querySelectorAll('[data-fit]').forEach(function (el) {
+      var max = +el.dataset.fit, word = el.classList.contains('word');
+      var size = parseFloat(getComputedStyle(el).fontSize);
+      while (el.getBoundingClientRect().width > max && size > 10) {
+        size -= 1;
+        if (word) el.style.setProperty('--s', size + 'px'); else el.style.fontSize = size + 'px';
+      }
+    });
+  }
+  var W = 1584, H = 396;
+
+  if (mode) {
+    // Mesma cena de blocos do hero do site, com enquadramento por variante
+    var P = {
+      hero: { cam: [0, 5.2, 17], look: [0, 2.3, 0], shift: 640, s: 1.22, grid: true },
+      big:  { cam: [0, 4.6, 14.5], look: [0, 2.15, 0], shift: 640, s: 1.3, grid: true },
+      side: { cam: [0, 5.0, 16], look: [0, 2.2, 0], shift: 680, s: 1.25, grid: true }
+    }[mode];
+    var canvas = document.createElement('canvas');
+    sec.insertBefore(canvas, sec.firstChild);
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(window.devicePixelRatio || 1);
+    renderer.setSize(W, H, false);
+    renderer.setClearColor(0x000000, 1);
+    var scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0x000000, 24, 48);
+    var camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+    camera.position.set(P.cam[0], P.cam[1], P.cam[2]);
+    camera.lookAt(P.look[0], P.look[1], P.look[2]);
+    camera.setViewOffset(W + 2 * P.shift, H, 0, 0, W, H);
+    var GREEN = 0x6de067;
+    if (P.grid) { var grid = new THREE.GridHelper(80, 80, 0x2b5a28, 0x163015); grid.position.y = -0.02; scene.add(grid); }
+    var world = new THREE.Group(); scene.add(world);
+    var cluster = new THREE.Group(); world.add(cluster);
+    var edgeMat = new THREE.LineBasicMaterial({ color: GREEN });
+    var faceMat = new THREE.MeshBasicMaterial({ color: 0x000000, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    var hotMat = new THREE.MeshBasicMaterial({ color: GREEN, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    var hotEdge = new THREE.LineBasicMaterial({ color: 0x000000 });
+    var defs = [
+      [-1, 0.5, 0, 2, 1, 2], [1, 0.5, -0.5, 2, 1, 1], [1.5, 0.5, 0.5, 1, 1, 1], [0.5, 0.5, 0.5, 1, 1, 1],
+      [-1.5, 1.5, -0.5, 1, 1, 1], [-0.5, 1.5, 0.5, 1, 1, 1], [0.5, 1.5, 0, 1, 1, 2], [1.5, 1.5, -0.5, 1, 1, 1],
+      [-1.5, 1.5, 0.5, 1, 1, 1], [-1, 2.5, -0.5, 2, 1, 1], [0.5, 2.5, 0.5, 1, 1, 1], [1.5, 2.5, 0, 1, 1, 2],
+      [-0.5, 3.5, 0, 1, 1, 2]
+    ];
+    var HOT = defs.length - 1;
+    defs.forEach(function (d, i) {
+      var g = new THREE.BoxGeometry(d[3] - 0.06, d[4] - 0.06, d[5] - 0.06);
+      var hot = i === HOT;
+      var h = new THREE.Group();
+      h.add(new THREE.Mesh(g, hot ? hotMat : faceMat));
+      h.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), hot ? hotEdge : edgeMat));
+      h.position.set(d[0], d[1], d[2]);
+      cluster.add(h);
+    });
+    cluster.position.set(-0.25, 0, 0);
+    cluster.rotation.y = 0.72;
+    world.scale.setScalar(P.s);
+    // sombra à esquerda para o texto ler bem sobre o grid
+    var shade = document.createElement('div');
+    shade.style.cssText = 'position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.8) 45%,rgba(0,0,0,0) 72%)';
+    if (n !== 1) sec.insertBefore(shade, canvas.nextSibling);
+    var draw = function () { renderer.render(scene, camera); };
+    draw();
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      fit();
+      if (mode) draw();
+      document.body.dataset.ready = '1';
+    }); });
+  });
+})();
+</script>
+</body>
+</html>
